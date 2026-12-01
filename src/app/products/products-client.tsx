@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { ChevronDown, ChevronRight, Grid2X2, Grid3X3, List } from "lucide-react";
 import { ProductCard } from "@/components/product/product-card";
 import { SkeletonProductGrid } from "@/components/product/skeleton-product-grid";
+import { ProductsEmptyState } from "@/components/product/products-empty-state";
 import { toDisplayProduct } from "@/lib/shopify/to-display-product";
 import { gaItem, trackEvent } from "@/lib/analytics";
 import { PRODUCTS_PER_PAGE } from "@/lib/constants";
@@ -708,24 +709,18 @@ export function ProductsPageClient({
                 ))}
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center gap-3 py-12">
-                <p className="text-gray-600">
-                  {selectedSection
-                    ? `No products found in ${sectionTitle || selectedSection}.`
-                    : selectedBrand
-                      ? `No products found for ${selectedBrand}.`
-                      : "No products found in this category."}
-                </p>
-                {(selectedBrand || selectedSection) && (
-                  <button
-                    type="button"
-                    onClick={() => chooseCategory("all")}
-                    className="text-brand-700 underline cursor-pointer hover:text-brand-500"
-                  >
-                    Browse all products
-                  </button>
-                )}
-              </div>
+              <ProductsEmptyState
+                context={
+                  searchQuery
+                    ? { type: "search", query: searchQuery }
+                    : selectedSection
+                      ? { type: "section", title: sectionTitle || selectedSection }
+                      : selectedBrand
+                        ? { type: "brand", brand: selectedBrand }
+                        : { type: "category" }
+                }
+                onBrowseAll={() => chooseCategory("all")}
+              />
             )}
 
             {/* Pagination */}
