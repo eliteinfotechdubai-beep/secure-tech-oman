@@ -211,7 +211,7 @@ export function ProductsPageClient({
   const collectionParam = initialCollection ?? searchParams.get("collection");
   const searchQuery = searchParams.get("q") || "";
   // Set by the brand cards on the homepage. Matched against Shopify's vendor field.
-  const brandParam = searchParams.get("brand") || "";
+  const brandParam = initialBrand || searchParams.get("brand") || "";
   // Set by a homepage section's "View All Products" link. A homepage_sections handle.
   const sectionParam = searchParams.get("section") || "";
 
