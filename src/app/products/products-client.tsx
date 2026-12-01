@@ -181,9 +181,8 @@ interface ProductsPageClientProps {
    */
   initialCollectionBottomContent?: CollectionBottomContent;
   /**
-   * The server-rendered first page of the grid, for the whole catalogue or a collection. Its
-   * product links are in the HTML, so search engines can follow them; the grid takes over from
-   * there for filtering and paging.
+   * Set by /brands/[slug]: the Shopify vendor the grid starts filtered by. The path is the
+   * canonical way to scope the grid to a brand; ?brand= links redirect there.
    */
   initialBrand?: string;
   /**
@@ -191,6 +190,11 @@ interface ProductsPageClientProps {
    * shown below the grid and pagination while the grid is still scoped to that brand.
    */
   initialBrandBottomContent?: ReactNode;
+  /**
+   * The server-rendered first page of the grid, for the whole catalogue or a collection. Its
+   * product links are in the HTML, so search engines can follow them; the grid takes over from
+   * there for filtering and paging.
+   */
   initialProducts?: Product[];
   initialTotalCount?: number;
   initialTotalPages?: number;
@@ -210,8 +214,8 @@ export function ProductsPageClient({
   const searchParams = useSearchParams();
   const collectionParam = initialCollection ?? searchParams.get("collection");
   const searchQuery = searchParams.get("q") || "";
-  // Set by the brand cards on the homepage. Matched against Shopify's vendor field.
-  const brandParam = searchParams.get("brand") || "";
+  // Set by the brand pages, or by older ?brand= links. Matched against Shopify's vendor field.
+  const brandParam = initialBrand || searchParams.get("brand") || "";
   // Set by a homepage section's "View All Products" link. A homepage_sections handle.
   const sectionParam = searchParams.get("section") || "";
 
