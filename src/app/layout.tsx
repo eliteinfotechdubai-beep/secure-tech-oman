@@ -9,7 +9,6 @@ import { CategoryNav } from "@/components/layout/header/category-nav";
 import { BrandStrip } from "@/components/homepage/brand-strip/brand-strip";
 import { Footer } from "@/components/layout/footer/footer";
 import { ProductChatWidget } from "@/components/common/product-chat-widget";
-import { JsonLd } from "@/components/seo/json-ld";
 import { GA_MEASUREMENT_ID, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/constants";
 
 const figtree = Figtree({
@@ -62,28 +61,13 @@ export const metadata: Metadata = {
   },
 };
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: SITE_NAME,
-  url: SITE_URL,
-  description: SITE_DESCRIPTION,
-};
-
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: SITE_NAME,
-  url: SITE_URL,
-};
-
+// Organization and WebSite JSON-LD live on the homepage (src/app/page.tsx), not here, so each
+// appears exactly once on the site.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${figtree.variable} ${outfit.variable} h-full antialiased`}>
       <GoogleTagManager gtmId="GTM-TWD3XDQ8" />
       <body className="flex min-h-full flex-col" suppressHydrationWarning>
-        <JsonLd data={organizationJsonLd} />
-        <JsonLd data={websiteJsonLd} />
         <TopBar />
         <SiteHeader />
         <CategoryNav />
