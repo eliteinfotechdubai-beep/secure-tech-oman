@@ -6,6 +6,7 @@ import { SITE_URL } from "@/lib/constants";
 import { findCategoryPath, getCategoryTree } from "@/lib/shopify/category-tree";
 import { getCollectionBottomContent, getCollectionByHandle } from "@/lib/shopify/shopify-products";
 import { seoDescription, seoTitle } from "@/lib/shopify/resolve-seo";
+import { previewCollectionSeo } from "@/lib/shopify/seo-preview";
 import { ProductsPageClient } from "@/app/products/products-client";
 
 // Collections are created and renamed in the Shopify admin, so resolve the handle per
@@ -28,12 +29,15 @@ export async function generateMetadata({
   const collection = await loadCollection(handle);
   if (!collection) return {};
 
+  // Dev-only CSV preview of proposed Shopify SEO; always undefined in production builds.
+  const seo = (await previewCollectionSeo(handle)) ?? collection.seo;
+
   // A merchant-written SEO description is already snippet-length and deliberate, so it is
   // used whole; only the raw collection body copy still gets truncated.
   return {
-    title: seoTitle(collection.seo, collection.title),
+    title: seoTitle(seo, collection.title),
     description: seoDescription(
-      collection.seo,
+      seo,
       collection.description?.trim().slice(0, 160),
       `Shop ${collection.title} at Secure Tech Oman — browse our full range and request a wholesale quote.`,
     ),
