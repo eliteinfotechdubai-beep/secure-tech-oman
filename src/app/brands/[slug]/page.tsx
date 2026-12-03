@@ -86,13 +86,8 @@ export default async function BrandPage({ params, searchParams }: BrandPageProps
 
   return (
     <>
-      {/* Home / Products / Brand: visible trail and BreadcrumbList come from this one list. */}
-      <Breadcrumb
-        items={[
-          { label: "Products", href: "/products" },
-          { label: vendor, href: `/brands/${canonicalSlug}` },
-        ]}
-      />
+      {/* Home / Brand: visible trail and BreadcrumbList come from this one list. */}
+      <Breadcrumb items={[{ label: vendor, href: `/brands/${canonicalSlug}` }]} />
       <Suspense fallback={null}>
         {/* The grid renders the visible <h1> (the brand name), so this page has no separate one.
             Brand SEO copy, where a brand has some, is rendered here on the server and placed
