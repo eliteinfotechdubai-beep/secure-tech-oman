@@ -13,6 +13,13 @@ import {
 } from "@/lib/constants";
 import { brands } from "@/lib/data/brands";
 
+// Footer-only contact details. The shared CONTACT constant still holds the previous number
+// and address for the header, contact pages and WhatsApp buttons, so it is not used here.
+const FOOTER_PHONE = "+968 9674 2415";
+const FOOTER_PHONE_HREF = `tel:${FOOTER_PHONE.replace(/[^\d+]/g, "")}`;
+const FOOTER_WHATSAPP_HREF = `https://wa.me/${FOOTER_PHONE.replace(/\D/g, "")}`;
+const FOOTER_ADDRESS = "Shop No. 1A, Building 33, Street Way 238, Block 240, Muscat, Oman";
+
 export function Footer() {
   return (
     <footer className="bg-neutral-950 text-neutral-300">
@@ -26,8 +33,10 @@ export function Footer() {
             <div className="flex items-center gap-3">
               <Headset className="size-8 shrink-0 text-neutral-500" strokeWidth={1.5} />
               <div className="text-sm">
-                <p className="text-neutral-400">Got a Question? Call us 24/7!</p>
-                <p className="font-semibold text-white">{CONTACT.phone}</p>
+                <p className="text-neutral-400">Have a Question? Contact Us</p>
+                <p className="font-semibold text-white">
+                  <a href={FOOTER_PHONE_HREF}>{FOOTER_PHONE}</a>
+                </p>
               </div>
             </div>
 
@@ -35,15 +44,17 @@ export function Footer() {
               <MessageCircle className="size-8 shrink-0 text-neutral-500" strokeWidth={1.5} />
               <div className="text-sm">
                 <p className="text-neutral-400">Send us a quote request</p>
-                <p className="font-semibold text-white">{CONTACT.phone}</p>
+                <p className="font-semibold text-white">
+                  <a href={FOOTER_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
+                    {FOOTER_PHONE}
+                  </a>
+                </p>
               </div>
             </div>
 
             <div className="flex items-start gap-3 text-sm text-neutral-400">
               <MapPin className="size-4 shrink-0 translate-y-0.5" />
-              <span>
-                Address: {CONTACT.addressLine1}, {CONTACT.addressLine2}
-              </span>
+              <span>Address: {FOOTER_ADDRESS}</span>
             </div>
 
             <div className="flex items-center gap-3 text-sm text-neutral-400">
@@ -127,7 +138,8 @@ export function Footer() {
             {SOCIAL_LINKS.map((social) => (
               <Link
                 key={social.label}
-                href={social.href}
+                // The shared WhatsApp entry is a "#" placeholder; the footer links its own number.
+                href={social.icon === "whatsapp" ? FOOTER_WHATSAPP_HREF : social.href}
                 aria-label={social.label}
                 className="flex size-9 items-center justify-center rounded-full border border-neutral-700 text-xs font-semibold text-neutral-400 hover:border-neutral-500 hover:text-white"
               >
