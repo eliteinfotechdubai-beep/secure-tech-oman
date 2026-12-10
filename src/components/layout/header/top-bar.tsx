@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { SocialIcon } from "@/components/common/social-icon";
-import { CONTACT, SOCIAL_LINKS } from "@/lib/constants";
+import { CONTACT, SOCIAL_LINKS, whatsappLink } from "@/lib/constants";
 
 export function TopBar() {
   return (
@@ -21,7 +21,8 @@ export function TopBar() {
             {SOCIAL_LINKS.map((social) => (
               <Link
                 key={social.label}
-                href={social.href}
+                // The shared WhatsApp entry is a "#" placeholder; link the store WhatsApp number.
+                href={social.icon === "whatsapp" ? whatsappLink() : social.href}
                 aria-label={social.label}
                 className="flex size-6 items-center justify-center rounded-full  hover:bg-white hover:text-brand-900"
               >

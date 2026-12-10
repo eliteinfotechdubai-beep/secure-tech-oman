@@ -6,18 +6,17 @@ import { CategorySitemap } from "@/components/layout/footer/category-sitemap";
 import {
   CONTACT,
   FOOTER_CATEGORIES,
+  PHONE_HREF,
   QUICK_LINKS,
   SITE_DESCRIPTION,
   SITE_NAME,
   SOCIAL_LINKS,
+  whatsappLink,
 } from "@/lib/constants";
 import { brands } from "@/lib/data/brands";
 
-// Footer-only contact details. The shared CONTACT constant still holds the previous number
-// and address for the header, contact pages and WhatsApp buttons, so it is not used here.
-const FOOTER_PHONE = "+968 9674 2415";
-const FOOTER_PHONE_HREF = `tel:${FOOTER_PHONE.replace(/[^\d+]/g, "")}`;
-const FOOTER_WHATSAPP_HREF = `https://wa.me/${FOOTER_PHONE.replace(/\D/g, "")}`;
+// Footer-only address. The shared CONTACT constant still holds the previous address for the
+// header and contact pages, so it is not used here. The phone number comes from CONTACT.
 const FOOTER_ADDRESS = "Shop No. 1A, Building 33, Street Way 238, Block 240, Muscat, Oman";
 
 export function Footer() {
@@ -35,7 +34,7 @@ export function Footer() {
               <div className="text-sm">
                 <p className="text-neutral-400">Have a Question? Contact Us</p>
                 <p className="font-semibold text-white">
-                  <a href={FOOTER_PHONE_HREF}>{FOOTER_PHONE}</a>
+                  <a href={PHONE_HREF}>{CONTACT.phone}</a>
                 </p>
               </div>
             </div>
@@ -45,8 +44,8 @@ export function Footer() {
               <div className="text-sm">
                 <p className="text-neutral-400">Send us a quote request</p>
                 <p className="font-semibold text-white">
-                  <a href={FOOTER_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">
-                    {FOOTER_PHONE}
+                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                    {CONTACT.phone}
                   </a>
                 </p>
               </div>
@@ -138,8 +137,8 @@ export function Footer() {
             {SOCIAL_LINKS.map((social) => (
               <Link
                 key={social.label}
-                // The shared WhatsApp entry is a "#" placeholder; the footer links its own number.
-                href={social.icon === "whatsapp" ? FOOTER_WHATSAPP_HREF : social.href}
+                // The shared WhatsApp entry is a "#" placeholder; the footer links the store number.
+                href={social.icon === "whatsapp" ? whatsappLink() : social.href}
                 aria-label={social.label}
                 className="flex size-9 items-center justify-center rounded-full border border-neutral-700 text-xs font-semibold text-neutral-400 hover:border-neutral-500 hover:text-white"
               >

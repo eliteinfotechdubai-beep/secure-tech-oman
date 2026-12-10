@@ -5,7 +5,7 @@ WhatsApp. There are two delivery modes, and the form picks one automatically:
 
 | Mode | When it is used | What happens |
 |---|---|---|
-| **Deep link** | Cloud API not configured, or a send fails | WhatsApp opens with every detail pre-filled; the customer presses send. Works with the WhatsApp Business app on `+968 96079052` — **no Meta setup needed.** |
+| **Deep link** | Cloud API not configured, or a send fails | WhatsApp opens with every detail pre-filled; the customer presses send. Works with the WhatsApp Business app on `+968 9607 9052` — **no Meta setup needed.** |
 | **Cloud API** | `WHATSAPP_PHONE_NUMBER_ID` + `WHATSAPP_ACCESS_TOKEN` + `WHATSAPP_RECIPIENTS` are all set | The server sends it to your sales team automatically. The customer does nothing. |
 
 **The form works right now in deep-link mode.** Everything below is only needed to upgrade
@@ -21,7 +21,7 @@ who closes the tab is not captured. Cloud API removes that gap.
 
 **A phone number cannot be on the WhatsApp Business app and the Cloud API at the same time.**
 
-`+968 96079052` is currently logged into WhatsApp on a phone. To register it with the
+`+968 9607 9052` is currently logged into WhatsApp on a phone. To register it with the
 Cloud API you must first **delete the WhatsApp account from that phone**
 (Settings → Account → Delete my account). This:
 
@@ -29,7 +29,7 @@ Cloud API you must first **delete the WhatsApp account from that phone**
 - removes the number from the app, so staff can no longer reply from the phone;
   all replies then happen through the Cloud API or Meta Business Suite
 
-**Recommended instead: use a second number for the Cloud API.** Keep `+968 96079052`
+**Recommended instead: use a second number for the Cloud API.** Keep `+968 9607 9052`
 on the Business app so the existing WhatsApp buttons on the site keep working as they
 do today, and let the new number handle automated quote notifications.
 

@@ -30,7 +30,7 @@ const homepageJsonLd = {
       logo: `${SITE_URL}/assets/logo/Secure%20tech%20oman/Secure-tech-oman-logo.jpg`,
       description:
         "Secure Tech Oman supplies IT hardware in Oman, including CCTV cameras, NAS storage, HDDs, SSDs, networking products and accessories, for businesses, resellers and system integrators.",
-      telephone: "+968 9674 2415",
+      telephone: CONTACT.phone,
       email: CONTACT.email,
       address: {
         "@type": "PostalAddress",

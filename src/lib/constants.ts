@@ -12,7 +12,7 @@ export const SITE_DESCRIPTION =
 
 export const CONTACT = {
   // Single store number used for calls and WhatsApp everywhere on the site.
-  phone: "+968 96079052",
+  phone: "+968 9607 9052",
   email: "sales@securetechoman.com",
   addressLine1: "Suite 602, Floor 6, Meridian Business Tower",
   addressLine2: "48 Commerce Boulevard, Elite City, 10245",
