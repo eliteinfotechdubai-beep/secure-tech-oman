@@ -415,6 +415,26 @@ export const GET_PRODUCTS_COUNT = `
   }
 `;
 
+/**
+ * Handles and titles of one page of products, plus the total, for a collection page's
+ * CollectionPage ItemList JSON-LD. Same `query` and `sortKey: TITLE` as GET_PRODUCTS_PAGE, so
+ * the first page matches the grid's first page exactly, but without the images, variants and
+ * descriptions the list does not need, which keeps the query cheap.
+ */
+export const GET_PRODUCT_LIST_ITEMS = `
+  query GetProductListItems($first: Int!, $query: String) {
+    productsCount(query: $query) {
+      count
+    }
+    products(first: $first, query: $query, sortKey: TITLE) {
+      nodes {
+        handle
+        title
+      }
+    }
+  }
+`;
+
 // Numeric collection id for a handle, for use as `collection_id:` in a products query.
 export const GET_COLLECTION_ID = `
   query GetCollectionId($handle: String!) {
