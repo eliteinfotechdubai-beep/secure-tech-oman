@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { JsonLd } from "@/components/seo/json-ld";
-import { SITE_URL } from "@/lib/constants";
+import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-json-ld";
 
 /** One step of the trail. `href` is a site path ("/collections/storage"). */
 export type BreadcrumbItem = { label: string; href: string };
@@ -23,20 +22,9 @@ export function Breadcrumb({
 }) {
   const trail = [HOME, ...items];
 
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: trail.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.label,
-      item: item.href === "/" ? SITE_URL : `${SITE_URL}${item.href}`,
-    })),
-  };
-
   return (
     <>
-      {schema && <JsonLd data={breadcrumbJsonLd} />}
+      {schema && <BreadcrumbJsonLd items={trail} />}
       <div className="border-b bg-white">
         <div className="mx-auto px-8 lg:px-28 py-4">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-gray-600">
