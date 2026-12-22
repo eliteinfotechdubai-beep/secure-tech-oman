@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { Breadcrumb, type BreadcrumbItem } from "@/components/layout/breadcrumb";
-import { JsonLd } from "@/components/seo/json-ld";
+import { ProductJsonLd } from "@/components/seo/product-json-ld";
 import { pickProductImage } from "@/lib/product-image";
 import {
   getAllProductsShared,
@@ -83,22 +83,6 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     .slice(0, 6)
     .map(toDisplayProduct);
 
-  const image = pickProductImage(product.images);
-
-  const productJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    description: product.description,
-    ...(image ? { image: image.startsWith("http") ? image : `${SITE_URL}${image}` } : {}),
-    sku: product.sku || product.id,
-    category: product.category,
-    ...(product.vendor ? { brand: { "@type": "Brand", name: product.vendor } } : {}),
-    ...(product.badge === "In Stock"
-      ? { offers: { "@type": "Offer", availability: "https://schema.org/InStock", url: `${SITE_URL}/products/${product.id}` } }
-      : {}),
-  };
-
   // Home / Root / Group / Leaf / Product from the product's most specific collection in the
   // cached category tree (no extra Shopify request: the product query already returns its
   // collections). Products in no collection, or a tree that could not be loaded, keep
@@ -123,7 +107,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
   return (
     <>
-      <JsonLd data={productJsonLd} />
+      <ProductJsonLd product={product} />
       <Breadcrumb items={breadcrumbItems} />
       <ProductDetailClient product={product} relatedProducts={relatedProducts} />
     </>
