@@ -13,6 +13,7 @@ import {
 import { seoDescription, seoTitle } from "@/lib/shopify/resolve-seo";
 import { previewCollectionSeo } from "@/lib/shopify/seo-preview";
 import { ProductsPageClient } from "@/app/products/products-client";
+import { getCollectionSeoContent } from "@/components/collection/collection-seo-content";
 
 // Collections are created and renamed in the Shopify admin, so resolve the handle per
 // request rather than prerendering a fixed list that would go stale.
@@ -102,6 +103,8 @@ export default async function CollectionPage({
           initialCollectionTitle={collection.title}
           initialCollectionDescription={collection.description}
           initialCollectionBottomContent={bottomContent}
+          // Code-side SEO copy only where Shopify has no bottom copy, so never two sections.
+          initialCollectionSeoContent={bottomContent ? null : getCollectionSeoContent(handle)}
         />
       </Suspense>
     </>

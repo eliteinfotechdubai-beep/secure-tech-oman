@@ -182,6 +182,12 @@ interface ProductsPageClientProps {
    */
   initialCollectionBottomContent?: CollectionBottomContent;
   /**
+   * Set by /collections/[handle] for a collection with SEO copy written in code (and no
+   * Shopify custom.bottom_page). Rendered on the server and shown below the grid and
+   * pagination while the grid is still showing that collection.
+   */
+  initialCollectionSeoContent?: ReactNode;
+  /**
    * The server-rendered first page of the grid, for the whole catalogue or a collection. Its
    * product links are in the HTML, so search engines can follow them; the grid takes over from
    * there for filtering and paging.
@@ -202,6 +208,7 @@ export function ProductsPageClient({
   initialCollectionTitle,
   initialCollectionDescription,
   initialCollectionBottomContent,
+  initialCollectionSeoContent,
   initialBrand,
   initialBrandBottomContent,
   initialProducts,
@@ -489,6 +496,16 @@ export function ProductsPageClient({
     selectedBrand === initialBrand &&
     !searchQuery &&
     !selectedSection;
+  // Likewise a collection page's code-side copy describes that collection only, and it
+  // never sits beside Shopify bottom copy.
+  const showCollectionSeoContent =
+    Boolean(initialCollectionSeoContent) &&
+    Boolean(initialCollection) &&
+    selectedCategory === initialCollection &&
+    !selectedBrand &&
+    !searchQuery &&
+    !selectedSection &&
+    !bottomContent;
   // The collection and brand pages hand over their <h1>; on /products the page keeps its own.
   const CategoryHeading = initialCollection || initialBrand ? "h1" : "h2";
 
@@ -773,6 +790,9 @@ export function ProductsPageClient({
             />
           </section>
         )}
+
+        {/* The collection page's code-side copy (it brings its own section and divider) */}
+        {showCollectionSeoContent && initialCollectionSeoContent}
 
         {/* The brand page's own copy (it brings its own section and divider) */}
         {showBrandBottomContent && initialBrandBottomContent}
