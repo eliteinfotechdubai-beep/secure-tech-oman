@@ -65,7 +65,8 @@ export function BrandSeoTable({ label, columns, rows }: BrandSeoTableProps) {
 
 export interface BrandSeoFaq {
   question: string;
-  answer: string;
+  /** Plain text, or JSX where the supplied answer carries a link. */
+  answer: ReactNode;
 }
 
 // Laid out like the Access Control FAQs: a small centred "FAQs" heading, then each

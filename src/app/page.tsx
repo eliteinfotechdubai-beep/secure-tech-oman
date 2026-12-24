@@ -18,6 +18,9 @@ import { CONTACT, SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/constants";
 // Organization rather than OnlineStore: products are sold by quote request, not online checkout.
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
+// The brand logo is the only image of the business the site hosts, so it also serves as `image`.
+// Swap `image` for a storefront photo once one is published on the site.
+const LOGO_URL = `${SITE_URL}/assets/logo/Secure%20tech%20oman/Secure-tech-oman-logo.jpg`;
 
 const homepageJsonLd = {
   "@context": "https://schema.org",
@@ -27,7 +30,8 @@ const homepageJsonLd = {
       "@id": ORGANIZATION_ID,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: `${SITE_URL}/assets/logo/Secure%20tech%20oman/Secure-tech-oman-logo.jpg`,
+      logo: LOGO_URL,
+      image: LOGO_URL,
       description:
         "Secure Tech Oman supplies IT hardware in Oman, including CCTV cameras, NAS storage, HDDs, SSDs, networking products and accessories, for businesses, resellers and system integrators.",
       telephone: CONTACT.phone,

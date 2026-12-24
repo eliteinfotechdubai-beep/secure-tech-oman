@@ -2,12 +2,18 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Breadcrumb, type BreadcrumbItem } from "@/components/layout/breadcrumb";
-import { SITE_URL } from "@/lib/constants";
+import { CollectionPageJsonLd } from "@/components/seo/collection-page-json-ld";
+import { PRODUCTS_PER_PAGE, SITE_URL } from "@/lib/constants";
 import { findCategoryPath, getCategoryTree } from "@/lib/shopify/category-tree";
-import { getCollectionBottomContent, getCollectionByHandle } from "@/lib/shopify/shopify-products";
+import {
+  getCollectionBottomContent,
+  getCollectionByHandle,
+  getCollectionListItems,
+} from "@/lib/shopify/shopify-products";
 import { seoDescription, seoTitle } from "@/lib/shopify/resolve-seo";
 import { previewCollectionSeo } from "@/lib/shopify/seo-preview";
 import { ProductsPageClient } from "@/app/products/products-client";
+import { getCollectionSeoContent } from "@/components/collection/collection-seo-content";
 
 // Collections are created and renamed in the Shopify admin, so resolve the handle per
 // request rather than prerendering a fixed list that would go stale.
@@ -51,11 +57,17 @@ export default async function CollectionPage({
   params: Promise<{ handle: string }>;
 }) {
   const { handle } = await params;
-  const [collection, bottomContent, categoryTree] = await Promise.all([
-    loadCollection(handle),
+  const collectionRequest = loadCollection(handle);
+  const [collection, bottomContent, categoryTree, listItems] = await Promise.all([
+    collectionRequest,
     getCollectionBottomContent(handle),
     // The cached tree the footer and menus already use: no extra Shopify request.
     getCategoryTree().catch(() => null),
+    // The grid's first page (same filter, sort and size) for the CollectionPage ItemList.
+    // Chained off the collection so it reuses its id and overlaps the two requests above.
+    collectionRequest.then((loaded) =>
+      loaded ? getCollectionListItems(loaded.id, PRODUCTS_PER_PAGE) : null
+    ),
   ]);
   if (!collection) notFound();
 
@@ -76,6 +88,13 @@ export default async function CollectionPage({
 
   return (
     <>
+      <CollectionPageJsonLd
+        handle={handle}
+        title={collection.title}
+        description={collection.description}
+        products={listItems?.products}
+        totalCount={listItems?.totalCount}
+      />
       <Breadcrumb items={breadcrumbItems} />
       <Suspense fallback={null}>
         {/* The grid renders the visible <h1> from these, so this page has no separate one. */}
@@ -84,6 +103,8 @@ export default async function CollectionPage({
           initialCollectionTitle={collection.title}
           initialCollectionDescription={collection.description}
           initialCollectionBottomContent={bottomContent}
+          // Code-side SEO copy only where Shopify has no bottom copy, so never two sections.
+          initialCollectionSeoContent={bottomContent ? null : getCollectionSeoContent(handle)}
         />
       </Suspense>
     </>

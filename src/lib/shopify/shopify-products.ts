@@ -13,6 +13,7 @@ import {
   GET_PRODUCTS_COUNT,
   GET_COLLECTION_ID,
   GET_COLLECTION_BOTTOM_PAGE,
+  GET_PRODUCT_LIST_ITEMS,
 } from './shopify-queries';
 import type { ShopifyProduct, ShopifyCollection, CollectionBottomContent } from './shopify-types';
 
@@ -421,6 +422,40 @@ export async function getCollectionIdForHandle(handle: string): Promise<string |
     return gid ? gid.split('/').pop() ?? null : null;
   } catch (error) {
     console.error(`Error resolving collection id for ${handle}:`, error);
+    return null;
+  }
+}
+
+/**
+ * The first `pageSize` products of a collection, as handle and title, plus the collection's
+ * product total: what the collection grid shows on page 1 (same `collection_id:` filter and
+ * title sort as the /api/products route), for the page's CollectionPage ItemList JSON-LD.
+ *
+ * Takes the collection's gid, which the collection page has already loaded, so this costs one
+ * lean Shopify request. Null when the lookup fails: structured data is optional, so a failure
+ * leaves the list out rather than breaking the page.
+ */
+export async function getCollectionListItems(
+  collectionGid: string,
+  pageSize: number
+): Promise<{ totalCount: number; products: Array<{ handle: string; title: string }> } | null> {
+  const collectionId = collectionGid.split('/').pop();
+  if (!collectionId) return null;
+
+  try {
+    const data = await shopifyFetch(GET_PRODUCT_LIST_ITEMS, {
+      first: Math.min(Math.max(Math.trunc(pageSize) || 1, 1), PRODUCT_PAGE_SIZE),
+      query: `collection_id:${collectionId}`,
+    });
+    const nodes: Array<{ handle?: string; title?: string }> = data?.products?.nodes ?? [];
+    return {
+      totalCount: data?.productsCount?.count ?? nodes.length,
+      products: nodes
+        .filter((node) => node.handle && node.title)
+        .map((node) => ({ handle: node.handle!, title: node.title! })),
+    };
+  } catch (error) {
+    console.error(`Error fetching list items for collection ${collectionGid}:`, error);
     return null;
   }
 }
